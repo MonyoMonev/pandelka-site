@@ -166,3 +166,7 @@
 @media (max-width: 700px) {
   .kol__grid--4 { grid-template-columns: 1fr 1fr; }
 }
+
+/* снимки с естествени пропорции, без изрязване (колажи и вертикални) */
+.kol__grid--natural { grid-template-columns: 1fr 1fr; align-items: start; max-width: 1000px; }
+.kol__grid--natural img { aspect-ratio: auto; height: auto; }
