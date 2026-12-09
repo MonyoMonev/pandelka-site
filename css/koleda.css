@@ -170,3 +170,46 @@
 /* снимки с естествени пропорции, без изрязване (колажи и вертикални) */
 .kol__grid--natural { grid-template-columns: 1fr 1fr; align-items: start; max-width: 1000px; }
 .kol__grid--natural img { aspect-ratio: auto; height: auto; }
+
+/* ---------- Коледна класика: четирите плаката най-отгоре ---------- */
+.kol__klasika {
+  max-width: 1200px;
+  margin: 0 auto clamp(64px, 9vh, 110px);
+  text-align: center;
+}
+.kol__klasika-head { max-width: 640px; margin: 0 auto 30px; }
+.kol__klasika-head .kol__eyebrow { margin-bottom: 14px; }
+.kol__klasika-head h2 { margin-bottom: 14px; }
+.kol__klasika-head p:not(.kol__eyebrow) { margin: 0 auto; max-width: 46ch; color: var(--paper-dim); }
+.kol__klasika-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.kol__klasika-grid figure { margin: 0; cursor: zoom-in; }
+.kol__klasika-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+  transition: transform 0.35s ease;
+}
+.kol__klasika-grid figure:hover img { transform: translateY(-5px); }
+.kol__klasika-grid figcaption {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--paper-dim);
+}
+.kol__klasika .kol__cta { justify-content: center; margin-top: 30px; }
+.gpage .kol__klasika { margin-top: 40px; }
+
+@media (max-width: 900px) {
+  .kol__klasika-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kol__klasika-grid figcaption { margin-top: 8px; }
+}
+
+/* летящата панделка (z-index 45) минава зад коледните карти, а не върху тях */
+.kol__klasika,
+.kol__inner { position: relative; z-index: 46; }

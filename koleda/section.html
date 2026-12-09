@@ -1,11 +1,27 @@
 
 <section class="kol" id="koleda">
+  <div class="kol__klasika" id="klasika">
+    <div class="kol__klasika-head">
+      <p class="kol__eyebrow reveal">Коледа 2026</p>
+      <h2 class="reveal d1">Коледна класика</h2>
+      <p class="reveal d2">Панделка за елхата и за входната врата, 50&nbsp;×&nbsp;90&nbsp;см, за 25&nbsp;€. Избирате между бордо, зелено, бяло и тъмносиньо.</p>
+    </div>
+    <div class="kol__klasika-grid">
+      <figure class="reveal"><img src="img/k-klasika-bordo.webp" alt="Коледна класика в бордо, панделка за елха и врата, 50 на 90 см, 25 евро" width="1079" height="1181" loading="lazy"><figcaption>Бордо</figcaption></figure>
+      <figure class="reveal d1"><img src="img/k-klasika-zelena.webp" alt="Коледна класика в зелено, панделка за елха и врата, 50 на 90 см, 25 евро" width="1079" height="1181" loading="lazy"><figcaption>Зелено</figcaption></figure>
+      <figure class="reveal d2"><img src="img/k-klasika-byala.webp" alt="Коледна класика в бяло, панделка за елха и врата, 50 на 90 см, 25 евро" width="1079" height="1181" loading="lazy"><figcaption>Бяло</figcaption></figure>
+      <figure class="reveal d3"><img src="img/k-klasika-sinya.webp" alt="Коледна класика в тъмносиньо, панделка за елха и врата, 50 на 90 см, 25 евро" width="1079" height="1181" loading="lazy"><figcaption>Тъмносиньо</figcaption></figure>
+    </div>
+    <div class="kol__cta reveal">
+      <a class="btn btn--primary" href="tel:+359895653135">Поръчай Коледна класика</a>
+    </div>
+  </div>
+
   <div class="kol__inner">
     <div class="kol__text">
-      <p class="kol__eyebrow reveal">Коледа 2026</p>
-      <h2 class="reveal d1">Панделка и за елхата</h2>
+      <h2 class="reveal d1">Още модели за елхата и вратата</h2>
       <p class="reveal d2">Освен за колата, изработваме ръчно и панделки за коледна елха, с дълги каскадни ленти, които се спускат надолу по нея. Правим ги от велур, дамаска, сатен и кадифе, а скоро идват и нови модели.</p>
-      <p class="reveal d3">Всяка се прави по поръчка, в цвят и размер по ваше желание, затова цената се уточнява по телефона.</p>
+      <p class="reveal d3">Коледната класика е 50&nbsp;×&nbsp;90&nbsp;см и струва 25&nbsp;€. По-големи размери и индивидуален дизайн уточняваме по телефона.</p>
       <p class="kol__note reveal d3">Коледни поръчки приемаме до 10 декември, за да има време за изработка.</p>
       <div class="kol__cta reveal d4">
         <a class="btn btn--primary" href="tel:+359895653135">Обади се за коледна поръчка</a>
@@ -18,3 +34,21 @@
     </div>
   </div>
 </section>
+<div class="lightbox" id="kol-lightbox" role="dialog" aria-label="Преглед на снимка"><img src="" alt=""></div>
+<script>
+(function () {
+  var lb = document.getElementById("kol-lightbox");
+  if (!lb) return;
+  var big = lb.querySelector("img");
+  document.querySelectorAll(".kol__klasika-grid figure").forEach(function (f) {
+    f.addEventListener("click", function () {
+      var img = f.querySelector("img");
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      lb.classList.add("open");
+    });
+  });
+  lb.addEventListener("click", function () { lb.classList.remove("open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("open"); });
+})();
+</script>

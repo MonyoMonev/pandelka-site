@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css?v=21">
-  <link rel="stylesheet" href="css/koleda.css?v=7">
+  <link rel="stylesheet" href="css/koleda.css?v=9">
 </head>
 <body>
 
@@ -50,9 +50,27 @@
     <p class="eyebrow">Коледа 2026</p>
     <h1>Коледни панделки за елха, кола и врата</h1>
     <p>Ръчно изработени панделки, които превръщат елхата, входната врата или колата в коледен подарък. Всяка се прави по поръчка във Варна и се изпраща с Еконт в цялата страна.</p>
+  </article>
 
+  <div class="kol__klasika" id="klasika">
+    <div class="kol__klasika-head">
+      <h2 class="reveal d1">Коледна класика</h2>
+      <p class="reveal d2">Панделка за елхата и за входната врата, 50&nbsp;×&nbsp;90&nbsp;см, за 25&nbsp;€. Избирате между бордо, зелено, бяло и тъмносиньо.</p>
+    </div>
+    <div class="kol__klasika-grid">
+      <figure class="reveal"><img src="img/k-klasika-bordo.webp" alt="Коледна класика в бордо, панделка за елха и врата, 50 на 90 см, 25 евро" width="1079" height="1181" loading="lazy"><figcaption>Бордо</figcaption></figure>
+      <figure class="reveal d1"><img src="img/k-klasika-zelena.webp" alt="Коледна класика в зелено, панделка за елха и врата, 50 на 90 см, 25 евро" width="1079" height="1181" loading="lazy"><figcaption>Зелено</figcaption></figure>
+      <figure class="reveal d2"><img src="img/k-klasika-byala.webp" alt="Коледна класика в бяло, панделка за елха и врата, 50 на 90 см, 25 евро" width="1079" height="1181" loading="lazy"><figcaption>Бяло</figcaption></figure>
+      <figure class="reveal d3"><img src="img/k-klasika-sinya.webp" alt="Коледна класика в тъмносиньо, панделка за елха и врата, 50 на 90 см, 25 евро" width="1079" height="1181" loading="lazy"><figcaption>Тъмносиньо</figcaption></figure>
+    </div>
+    <div class="kol__cta reveal">
+      <a class="btn btn--primary" href="tel:+359895653135">Поръчай Коледна класика</a>
+    </div>
+  </div>
+
+  <article>
     <h2>Панделка за коледна елха</h2>
-    <p>Голяма панделка за върха на елхата, с дълги каскадни ленти, които се спускат надолу по нея. Изработваме ги от велур, дамаска, сатен и кадифе, в цвят по ваше желание. Размерът, дължината на лентите и цветът се избират от вас, затова цената се уточнява по телефона.</p>
+    <p>Голяма панделка за върха на елхата, с дълги каскадни ленти, които се спускат надолу по нея. Изработваме ги от велур, дамаска, сатен и кадифе, в цвят по ваше желание. Коледната класика е 50&nbsp;×&nbsp;90&nbsp;см и струва 25&nbsp;€. По-големи размери, друга дължина на лентите и индивидуален дизайн уточняваме по телефона.</p>
   </article>
 
   <div class="kol__grid kol__grid--4">
@@ -124,6 +142,25 @@
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
   Обади се: 089 565 3135
 </a>
+
+<div class="lightbox" id="kol-lightbox" role="dialog" aria-label="Преглед на снимка"><img src="" alt=""></div>
+<script>
+(function () {
+  var lb = document.getElementById("kol-lightbox");
+  if (!lb) return;
+  var big = lb.querySelector("img");
+  document.querySelectorAll(".kol__klasika-grid figure").forEach(function (f) {
+    f.addEventListener("click", function () {
+      var img = f.querySelector("img");
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      lb.classList.add("open");
+    });
+  });
+  lb.addEventListener("click", function () { lb.classList.remove("open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("open"); });
+})();
+</script>
 
 <script src="js/main.js?v=21"></script>
 <div class="snow" aria-hidden="true">
